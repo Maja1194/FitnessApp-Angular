@@ -1,0 +1,84 @@
+.subscription-form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 70vh;
+  max-width: 600px;
+  margin: auto;
+  margin-top: 50px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  background-color: #333;
+  border-radius: 8px;
+}
+
+.form-header {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #999;
+}
+
+mat-form-field {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.subscribe-button {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: bold;
+  width: auto;
+  padding: 8px 20px;
+  border-radius: 4px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+::ng-deep mat-option {
+  color: #333 !important;
+  background-color: #444 !important;
+}
+
+::ng-deep mat-option:hover {
+  background-color: #e0e0e0 !important;
+}
+
+@media screen and (max-width: 768px) {
+  .subscription-form-container {
+    height: auto;
+    margin-top: 30px;
+    padding: 15px;
+  }
+
+  .form-header {
+    font-size: 1.5rem;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  .subscribe-button {
+    font-size: 0.8rem;
+    padding: 8px 15px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .form-header {
+    font-size: 1.2rem;
+  }
+
+  .subscribe-button {
+    width: 100%;
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+}

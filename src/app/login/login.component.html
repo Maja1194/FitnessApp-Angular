@@ -1,0 +1,36 @@
+<div class="auth-container">
+    <div class="form-section">
+        <!-- Naslovni dio -->
+        <div class="auth-header">
+            LOGIN
+        </div>
+        <!-- Dio za unos -->
+        <div class="auth-form-content">
+            <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="onLogin()">
+                <mat-form-field appearance="outline">
+                    <mat-icon matPrefix>person</mat-icon>
+                    <mat-label>Username</mat-label>
+                    <input matInput formControlName="username" required autocomplete="off" />
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-icon matPrefix>lock_outline</mat-icon>
+                    <mat-label>Password</mat-label>
+                    <input matInput [type]="isPasswordHidden ? 'password' : 'text'" formControlName="password" required autocomplete="off" />
+                    <mat-icon matSuffix (click)="togglePasswordVisibility()">
+                        {{ isPasswordHidden ? "visibility_off" : "visibility" }}
+                    </mat-icon>
+                </mat-form-field>
+
+                <div class="button-wrapper">
+                    <button mat-button class="hero-button" [disabled]="!loginForm.valid" type="submit">
+                        Log In
+                    </button>
+                </div>
+
+                <div class="signup-link">
+                    <a routerLink="/signup">Don't have an account? Create one</a>
+                  </div>
+            </form>
+        </div>
+    </div>
+</div>

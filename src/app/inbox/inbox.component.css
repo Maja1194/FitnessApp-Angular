@@ -1,0 +1,112 @@
+.message-container {
+  padding: 20px;
+}
+
+::ng-deep mat-option {
+  color: #333 !important;
+  background-color: #444 !important;
+}
+
+::ng-deep mat-option:hover {
+  background-color: #e0e0e0 !important;
+}
+
+.search-form {
+  margin-bottom: 20px;
+}
+
+.search-form mat-form-field {
+  width: 40%;
+}
+
+.messages {
+  margin-bottom: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.message {
+  margin: 10px 0;
+}
+
+.message p {
+  padding: 10px;
+  border-radius: 5px;
+  max-width: 40%;
+  border: 1px solid transparent;
+}
+
+.message p.sent {
+  background-color: #e0ffe0;
+  border-color: #007bff;
+  margin-left: auto;
+  margin-right: 120px;
+}
+
+.message p.received {
+  background-color: #ffffff;
+  border-color: #007bff;
+  margin-left: 100px;
+}
+
+.send-message-form mat-form-field {
+  width: 40%;
+  height: 150px;
+}
+
+.send-message-form button {
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.send-message-form button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  background-color: #0056b3;
+}
+
+/* Responzivni dizajn */
+@media (max-width: 768px) {
+  .search-form mat-form-field,
+  .send-message-form mat-form-field {
+    width: 60%;
+  }
+
+  .message p {
+    max-width: 70%;
+  }
+
+  .message p.sent {
+    margin-right: 20px;
+  }
+
+  .message p.received {
+    margin-left: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-form mat-form-field,
+  .send-message-form mat-form-field {
+    width: 100%;
+  }
+
+  .message p {
+    max-width: 90%;
+  }
+
+  .message p.sent {
+    margin-right: 10px;
+  }
+
+  .message p.received {
+    margin-left: 10px;
+  }
+}

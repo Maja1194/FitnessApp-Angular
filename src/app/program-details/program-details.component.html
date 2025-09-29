@@ -1,0 +1,45 @@
+<mat-dialog-content>
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>{{ program.programName }}</mat-card-title>
+        <mat-card-subtitle>{{ program.level }} | {{ program.duration }} min</mat-card-subtitle>
+      </mat-card-header>
+      <img
+        mat-card-image
+        *ngIf="program.images && program.images.length > 0"
+        [src]="program.images[0]"
+        alt="{{ program.programName }}"
+        style="height: 100px; object-fit: cover;"
+      />
+      <mat-card-content>
+        <p><strong>Description:</strong> {{ program.description }}</p>
+        <p><strong>Price:</strong> {{ program.programPrice }} BAM</p>
+        <p><strong>Location:</strong> {{ program.location }}</p>
+        <p><strong>Instructor:</strong> {{ program.instructorInformation }}</p>
+        <p><strong>Phone:</strong> {{ program.phone }}</p>
+        <p><strong>Video URL:</strong> <a [href]="program.videoUrl" target="_blank">{{ program.videoUrl }}</a></p>
+        <p><strong>Completed:</strong> {{ program.completed ? 'Yes' : 'No' }}</p>
+  
+        <!-- Prikaz kategorije -->
+        <p *ngIf="program.category">
+          <strong>Category:</strong> {{ program.category.categoryName }}
+        </p>
+        <!-- Prikaz atributa -->
+<div *ngIf="attributes.length > 0">
+  <p><strong>Attributes:</strong></p>
+  <ul>
+    <li *ngFor="let attribute of attributes">
+      <strong>{{ attribute.attribute?.attributeName }}:</strong> {{ attribute.value }}
+    </li>
+  </ul>
+</div>
+<p *ngIf="attributes.length === 0">
+  <em>No attributes available for this program.</em>
+</p>
+      </mat-card-content>
+    </mat-card>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-button color="primary" (click)="closeDialog()">Close</button>
+  </mat-dialog-actions>
+  

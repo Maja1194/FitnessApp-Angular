@@ -1,0 +1,59 @@
+<div class="register-container">
+    <div class="form-section">
+        <div class="register-title">Create Your Account</div>
+        
+        <form class="register-form" [formGroup]="signUpForm" (ngSubmit)="onSignUp()">
+            <div class="avatar-container">
+                <div class="image-container">
+                    <input type="file" (change)="selectAvatar($event)" hidden />
+                    <label for="avatar" class="icon-wrapper">
+                        <mat-icon>camera_alt</mat-icon>
+                    </label>
+                </div>
+            </div>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="name" required autocomplete="off" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Surname</mat-label>
+                <input matInput formControlName="surname" required autocomplete="off" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Username</mat-label>
+                <input matInput formControlName="username" required autocomplete="off" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Password</mat-label>
+                <input matInput [type]="isPasswordHidden ? 'password' : 'text'" formControlName="password" required autocomplete="off" />
+                <mat-icon matSuffix (click)="togglePasswordVisibility()">
+                    {{ isPasswordHidden ? "visibility_off" : "visibility" }}
+                </mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email" required autocomplete="off" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>City</mat-label>
+                <input matInput formControlName="city" required autocomplete="off" />
+            </mat-form-field>
+
+            <div class="button-wrapper">
+                <button mat-button class="submit-button" [disabled]="!signUpForm.valid" type="submit">
+                    Sign Up
+                </button>
+            </div>
+
+            <div class="link">
+                Already have an account? <a routerLink="/login">Log In</a>
+            </div>
+        </form>
+    </div>
+</div>

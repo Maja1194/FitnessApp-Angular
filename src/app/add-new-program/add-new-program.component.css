@@ -1,0 +1,158 @@
+.add-program-container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.add-program-card {
+  margin: auto;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.image-upload-section {
+  margin-bottom: 16px;
+}
+
+.uploaded-images {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.image-preview img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+::ng-deep mat-option {
+  color: #333 !important;
+  background-color: #444 !important;
+}
+
+::ng-deep mat-option:hover {
+  background-color: #e0e0e0 !important;
+}
+
+.file-upload-section {
+  margin: 20px 0;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.file-upload-section {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.image-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.image-item {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.image-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-item button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* Responzivni dizajn */
+@media (max-width: 768px) {
+  .add-program-container {
+    padding: 0 12px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .uploaded-images {
+    gap: 8px;
+  }
+
+  .image-preview img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .image-item {
+    width: 80px;
+    height: 80px;
+  }
+
+  .image-preview {
+    margin-top: 12px;
+    gap: 6px;
+  }
+
+  .action-buttons {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .add-program-container {
+    padding: 0 8px;
+  }
+
+  .uploaded-images {
+    gap: 6px;
+  }
+
+  .image-preview img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .image-item {
+    width: 70px;
+    height: 70px;
+  }
+
+  .actions,
+  .action-buttons {
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+}

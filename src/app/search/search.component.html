@@ -1,0 +1,74 @@
+<div class="search-container">
+  <div class="radio-container">
+    <mat-radio-group [(ngModel)]="selectedCriterion" class="radio-group">
+      <div class="radio-item">
+        <mat-radio-button value="name">Search by Name</mat-radio-button>
+        <mat-form-field *ngIf="selectedCriterion === 'name'" appearance="fill" class="input-field">
+          <mat-label>Enter name...</mat-label>
+          <input matInput [(ngModel)]="nameSearch" (input)="onSearchChange()" />
+        </mat-form-field>
+      </div>
+      
+      <div class="radio-item">
+        <mat-radio-button value="price">Search by Price</mat-radio-button>
+        <mat-form-field *ngIf="selectedCriterion === 'price'" appearance="fill" class="input-field">
+          <mat-label>Enter max price...</mat-label>
+          <input matInput type="number" [(ngModel)]="priceSearch" (input)="onSearchChange()" />
+        </mat-form-field>
+      </div>
+      
+      <div class="radio-item">
+        <mat-radio-button value="duration">Search by Duration</mat-radio-button>
+        <mat-form-field *ngIf="selectedCriterion === 'duration'" appearance="fill" class="input-field">
+          <mat-label>Enter max duration...</mat-label>
+          <input matInput type="number" [(ngModel)]="durationSearch" (input)="onSearchChange()" />
+        </mat-form-field>
+      </div>
+
+      <div class="radio-item">
+        <mat-radio-button value="instructor">Search by Instructor Info</mat-radio-button>
+        <mat-form-field *ngIf="selectedCriterion === 'instructor'" appearance="fill" class="input-field">
+          <mat-label>Enter instructor info...</mat-label>
+          <input matInput [(ngModel)]="instructorInfoSearch" (input)="onSearchChange()" />
+        </mat-form-field>
+      </div>
+
+      <div class="radio-item">
+        <mat-radio-button value="contact">Search by Contact</mat-radio-button>
+        <mat-form-field *ngIf="selectedCriterion === 'contact'" appearance="fill" class="input-field">
+          <mat-label>Enter contact...</mat-label>
+          <input matInput [(ngModel)]="contactSearch" (input)="onSearchChange()" />
+        </mat-form-field>
+      </div>
+
+      <div class="radio-item">
+        <mat-radio-button value="category">Search by Category</mat-radio-button>
+        <mat-form-field *ngIf="selectedCriterion === 'category'" appearance="fill" class="input-field">
+          <mat-label>Enter category...</mat-label>
+          <input matInput [(ngModel)]="categorySearch" (input)="onSearchChange()" />
+        </mat-form-field>
+      </div>
+
+      <div class="radio-item">
+        <mat-radio-button value="location">Search by Location</mat-radio-button>
+        <mat-form-field *ngIf="selectedCriterion === 'location'" appearance="fill" class="input-field">
+          <mat-label>Enter location...</mat-label>
+          <input matInput [(ngModel)]="locationSearch" (input)="onSearchChange()" />
+        </mat-form-field>
+      </div>
+
+      <div class="radio-item">
+        <mat-radio-button value="level">Search by Level</mat-radio-button>
+        <mat-form-field *ngIf="selectedCriterion === 'level'" appearance="fill" class="input-field">
+          <mat-label>Enter level...</mat-label>
+          <input matInput [(ngModel)]="levelSearch" (input)="onSearchChange()" />
+        </mat-form-field>
+      </div>
+    </mat-radio-group>
+  </div>
+
+  <div class="actions">
+    <button class="custom-button" (click)="onSearch()">Search</button>
+    <button class="custom-button warn" (click)="onCancel()">Cancel</button>
+  </div>
+</div>

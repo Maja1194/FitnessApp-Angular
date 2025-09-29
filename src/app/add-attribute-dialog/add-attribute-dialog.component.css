@@ -1,0 +1,94 @@
+.full-width {
+    width: 100%;
+    margin-bottom: 2px; 
+  }
+  
+  mat-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; 
+    max-height: 70vh; 
+    overflow-y: auto; 
+    padding: 16px; 
+  }
+  
+  mat-dialog-actions {
+    display: flex;
+    justify-content: flex-end; 
+    padding: 16px; 
+  }
+  
+  mat-dialog-actions button {
+    margin-left: 8px; 
+  }
+  
+  button.mat-button:hover {
+    background-color: #f0f0f0;
+  }
+  
+  .full-width {
+    width: 100%;
+    margin-bottom: 2px;
+}
+
+mat-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+mat-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: 16px;
+}
+
+mat-dialog-actions button {
+    margin-left: 8px;
+}
+
+button.mat-button:hover {
+    background-color: #f0f0f0;
+}
+
+
+@media (max-width: 768px) {
+    mat-dialog-content {
+        gap: 12px;
+        padding: 12px;
+        max-height: 60vh;
+    }
+
+    mat-dialog-actions {
+        padding: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    mat-dialog-actions button {
+        margin-left: 4px;
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    mat-dialog-content {
+        gap: 8px;
+        padding: 8px;
+        max-height: 50vh;
+    }
+
+    mat-dialog-actions {
+        padding: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    mat-dialog-actions button {
+        margin-left: 2px;
+        margin-top: 6px;
+    }
+}

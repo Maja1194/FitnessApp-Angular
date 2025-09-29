@@ -1,0 +1,35 @@
+<div class="activity-tracker-container">
+    <!-- Dugmad za dodavanje aktivnosti i preuzimanje PDF-a -->
+    <div class="button-group">
+      <button class="custom-button" mat-raised-button color="accent" (click)="openAddActivityDialog()">
+        <mat-icon>add_circle</mat-icon> Add Activity
+      </button>
+      <button class="custom-button" mat-raised-button color="accent" (click)="generatePDF()">
+        <mat-icon>file_download</mat-icon> Download PDF
+      </button>
+    </div>
+  
+    <div class="content-layout">
+      <!-- Lista aktivnosti -->
+      <div class="activity-cards">
+        <mat-card class="activity-item" *ngFor="let entry of entries">
+          <mat-card-header>
+            <mat-card-title>{{ entry.exercise }}</mat-card-title>
+            <mat-card-subtitle>{{ entry.date | date: 'mediumDate' }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p><strong>Duration:</strong> {{ entry.duration }} min</p>
+            <p><strong>Intensity:</strong> {{ entry.intensity }}</p>
+            <p><strong>Result:</strong> {{ entry.result }}</p>
+            <p><strong>Weight:</strong> {{ entry.weight }} kg</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+  
+      <!-- Grafički prikaz -->
+      <div class="chart-container">
+        <canvas id="weightChart"></canvas>
+      </div>
+    </div>
+  </div>
+  

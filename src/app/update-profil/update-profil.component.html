@@ -1,0 +1,60 @@
+<div class="profile-edit-page">
+    <div class="profile-header">
+        <div class="avatar-wrapper">
+            <img *ngIf="avatarUrl" [src]="avatarUrl" alt="Avatar" class="avatar" />
+            <input type="file" id="avatar" (change)="onAvatarSelected($event)" hidden />
+            <label for="avatar" class="edit-avatar-icon">
+                <mat-icon>camera_alt</mat-icon>
+            </label>
+        </div>
+    </div>
+
+    <form [formGroup]="editProfileForm" (ngSubmit)="updateProfile()" class="profile-form">
+        <div class="user-info">
+            <mat-form-field appearance="fill">
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="name" />
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>Surname</mat-label>
+                <input matInput formControlName="surname" />
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email" type="email" />
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>City</mat-label>
+                <input matInput formControlName="city" />
+            </mat-form-field>
+        </div>
+
+        <div class="change-password-container">
+            <button mat-button type="button" class="change-password-link" (click)="togglePasswordFields()">Change Password?</button>
+
+            <div *ngIf="showPasswordFields" [formGroup]="passwordForm" class="password-change-form">
+                <mat-form-field appearance="fill">
+                    <mat-label>Current Password</mat-label>
+                    <input matInput type="password" formControlName="currentPassword" required />
+                </mat-form-field>
+                <mat-form-field appearance="fill">
+                    <mat-label>New Password</mat-label>
+                    <input matInput type="password" formControlName="newPassword" required />
+                </mat-form-field>
+                <mat-form-field appearance="fill">
+                    <mat-label>Confirm New Password</mat-label>
+                    <input matInput type="password" formControlName="confirmNewPassword" required />
+                </mat-form-field>
+                <div *ngIf="passwordForm.errors && passwordForm.errors['mismatch']" class="error-message">
+                    New password and confirm password do not match.
+                </div>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <button mat-button type="submit" class="update-button" [disabled]="editProfileForm.invalid && passwordForm.invalid">
+                Save Changes
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,101 @@
+.activity-tracker-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.content-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.activity-cards {
+  display: flex;
+  flex-direction: column;
+  margin-left: 20px;
+  gap: 13px;
+  width: 45%;
+}
+
+.activity-item {
+  width: 60%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  transition: transform 0.2s;
+}
+
+.activity-item:hover {
+  transform: scale(1.02);
+}
+
+.chart-container {
+  flex: none;
+  width: 50%;
+  height: 300px;
+  margin-left: 8px;
+  margin-right: 50px;
+  margin-top: 50px;
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.button-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-right: 20px;
+  margin-top: 10px;
+  margin-bottom: 0px;
+}
+
+/* Responzivni dizajn */
+@media (max-width: 768px) {
+  .content-layout {
+      flex-direction: column;
+      gap: 12px;
+  }
+
+  .activity-cards {
+      width: 100%;
+      margin-left: 0;
+  }
+
+  .activity-item {
+      width: 100%;
+  }
+
+  .chart-container {
+      width: 100%;
+      margin-right: 0;
+      margin-top: 20px;
+      height: auto;
+  }
+
+  .button-group {
+      margin-right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-layout {
+      gap: 8px;
+  }
+
+  .activity-cards {
+      gap: 10px;
+  }
+
+  .chart-container {
+      padding: 10px;
+      margin-left: 0;
+      margin-right: 0;
+  }
+
+  .button-group {
+      margin-right: 5px;
+      gap: 8px;
+  }
+}

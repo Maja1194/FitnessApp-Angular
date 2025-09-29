@@ -1,0 +1,85 @@
+:root {
+    --primary-color: #e0e0e0; 
+    --hover-color: #d6d6d6;  
+    --font-color: #000000; 
+    --secondary-color: #f44336; 
+    --box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1), inset 0px 0px 5px rgba(0, 0, 0, 0.1);
+}
+
+.activation-container {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-color);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url("/assets/welcome4.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    padding: 20px;
+    text-align: center;
+}
+
+p {
+    color: var(--font-color);
+    font-size: 18px;
+    font-weight: bold;
+    margin: 20px 0;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    padding: 12px 30px;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--font-color);
+    background-color: var(--primary-color);
+    box-shadow: var(--box-shadow);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--hover-color);
+    transform: scale(1.05);
+}
+
+/* Responzivni dizajn */
+@media (max-width: 768px) {
+    .activation-container {
+        padding: 10px;
+        text-align: left;
+    }
+
+    p {
+        font-size: 16px;
+        padding: 8px;
+        margin: 15px 0;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .activation-container {
+        padding: 5px;
+    }
+
+    p {
+        font-size: 14px;
+        padding: 6px;
+    }
+
+    button {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,99 @@
+.filter-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background-color: #f4f4f4;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.filter-field {
+  width: 100%;
+}
+
+mat-form-field {
+  width: 90%;
+  background-color: #fff;
+  border-radius: 4px;
+}
+
+mat-form-field.mat-focused {
+  background-color: #e8f0fe;
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+button.custom-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: #1976d2;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button.custom-button.warn {
+  background-color: #d32f2f;
+}
+
+button.custom-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+::ng-deep mat-option {
+  color: #333 !important;
+  background-color: #444 !important;
+}
+
+::ng-deep mat-option:hover {
+  background-color: #e0e0e0 !important;
+}
+
+/* Responzivni dizajn */
+@media (max-width: 768px) {
+  .filter-container {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  .filter-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  button.custom-button {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-container {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  button.custom-button {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
+  .filter-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}

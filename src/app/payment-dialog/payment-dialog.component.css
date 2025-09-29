@@ -1,0 +1,86 @@
+/* Stilizovanje mat-card */
+mat-card {
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+mat-card-header {
+  text-align: center;
+}
+
+mat-card-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+}
+
+mat-card-subtitle {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+/* Proširivanje i povećanje visine input polja */
+.payment-inputs mat-form-field {
+  width: 100%;
+  height: auto;
+}
+
+.payment-inputs input {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Centriranje dugmadi i ujednačen izgled */
+mat-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+mat-dialog-actions button {
+  padding: 10px 20px;
+  font-size: 14px;
+  border: none;
+  border-radius: 4px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+mat-dialog-actions button:hover {
+  background-color: #0056b3;
+}
+
+/* Responzivni dizajn */
+@media (max-width: 768px) {
+  mat-card {
+    max-width: 90%;
+    padding: 15px;
+  }
+
+  mat-card-title {
+    font-size: 18px;
+  }
+
+  mat-card-subtitle {
+    font-size: 12px;
+  }
+
+  .payment-inputs input {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  mat-dialog-actions button {
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+}

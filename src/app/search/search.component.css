@@ -1,0 +1,94 @@
+.search-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+  
+  mat-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  
+  mat-form-field {
+    padding-left: 25px;
+    width: 50%;
+  }
+  
+  button.custom-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: #1976d2;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  button.custom-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  button.custom-button.warn {
+    background-color: #d32f2f;
+  }
+  
+  button.custom-button.warn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  button.custom-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.5);
+  }
+  
+  .actions {
+    padding-left: 320px;
+  }
+  
+  ::ng-deep mat-option {
+    color: #333 !important;
+    background-color: #444 !important;
+  }
+  
+  ::ng-deep mat-option:hover {
+    background-color: #e0e0e0 !important;
+  }
+  
+  @media screen and (max-width: 768px) {
+    mat-form-field {
+      width: 80%;
+    }
+  
+    .actions {
+      padding-left: 0;
+    }
+  
+    button.custom-button {
+      width: 100%;
+    }
+  }
+  
+  @media screen and (max-width: 480px) {
+    mat-form-field {
+      width: 100%;
+    }
+  
+    button.custom-button {
+      width: 100%;
+    }
+  
+    .actions {
+      padding-left: 0;
+    }
+  }
+  

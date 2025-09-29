@@ -1,0 +1,69 @@
+<form [formGroup]="form" (ngSubmit)="onFilter()" class="filter-container">
+  <mat-form-field appearance="fill" class="filter-field">
+    <mat-label>Category</mat-label>
+    <mat-select formControlName="category">
+      <mat-option *ngFor="let category of categories" [value]="category">
+        {{ category.categoryName }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="filter-field">
+    <mat-label>Difficulty Level</mat-label>
+    <mat-select formControlName="difficultyLevel">
+      <mat-option *ngFor="let level of difficultyLevels" [value]="level">
+        {{ level }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="filter-field">
+    <mat-label>Location</mat-label>
+    <mat-select formControlName="location">
+      <mat-option *ngFor="let location of locations" [value]="location">
+        {{ location }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="filter-field">
+    <mat-label>Attributes</mat-label>
+    <mat-select formControlName="attribute" (selectionChange)="onAttributeChange()">
+      <mat-option *ngFor="let attr of availableAttributes" [value]="attr.idAttribute">
+        {{ attr.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field *ngIf="form.get('attribute')?.value" appearance="fill" class="filter-field">
+    <mat-label>Attribute Values</mat-label>
+    <mat-select formControlName="attributeValue" multiple>
+      <mat-option *ngFor="let value of availableValues[form.get('attribute')?.value]" [value]="value">
+        {{ value }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Filtriranje po cijeni -->
+  <mat-form-field appearance="fill" class="filter-field">
+    <mat-label>Price</mat-label>
+    <mat-select formControlName="priceOrder">
+      <mat-option value="asc">Price: Low to High</mat-option>
+      <mat-option value="desc">Price: High to Low</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Filtriranje po trajanju -->
+  <mat-form-field appearance="fill" class="filter-field">
+    <mat-label>Duration</mat-label>
+    <mat-select formControlName="durationOrder">
+      <mat-option value="asc">Duration: Short to Long</mat-option>
+      <mat-option value="desc">Duration: Long to Short</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div class="filter-actions">
+    <button mat-button type="submit" class="custom-button">Filter</button>
+    <button mat-button class="custom-button warn" (click)="onCancel()">Cancel</button>
+  </div>
+</form>

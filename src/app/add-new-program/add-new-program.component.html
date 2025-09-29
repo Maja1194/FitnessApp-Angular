@@ -1,0 +1,127 @@
+<div class="add-program-container">
+<mat-card class="add-program-card">
+  <mat-card-content>
+    <form [formGroup]="programForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Program Name</mat-label>
+        <mat-icon matPrefix>title</mat-icon>
+        <input matInput type="text" formControlName="name" placeholder="Enter program name" required />
+        <mat-error *ngIf="programForm.get('name')?.hasError('required')">
+          Program name is required.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Description</mat-label>
+        <mat-icon matPrefix>description</mat-icon>
+        <textarea matInput rows="3" formControlName="description" placeholder="Enter description" required></textarea>
+        <mat-error *ngIf="programForm.get('description')?.hasError('required')">
+          Description is required.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Price</mat-label>
+        <mat-icon matPrefix>attach_money</mat-icon>
+        <input matInput type="number" formControlName="price" placeholder="Enter price" required min="1" />
+        <mat-error *ngIf="programForm.get('price')?.hasError('required')">
+          Price is required.
+        </mat-error>
+        <mat-error *ngIf="programForm.get('price')?.hasError('min')">
+          Price must be greater than 0.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Difficulty Level</mat-label>
+        <mat-icon matPrefix>star</mat-icon>
+        <mat-select formControlName="level" required>
+          <mat-option *ngFor="let level of difficultyLevels" [value]="level">
+            {{ level }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="programForm.get('level')?.hasError('required')">
+          Difficulty level is required.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Duration</mat-label>
+        <mat-icon matPrefix>timer</mat-icon>
+        <input matInput type="text" formControlName="duration" placeholder="e.g., 30 minutes" required />
+        <mat-error *ngIf="programForm.get('duration')?.hasError('required')">
+          Duration is required.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Location</mat-label>
+        <mat-icon matPrefix>place</mat-icon>
+        <mat-select formControlName="location" required>
+          <mat-option *ngFor="let location of locations" [value]="location">
+            {{ location }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="programForm.get('location')?.hasError('required')">
+          Location is required.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field *ngIf="programForm.get('location')?.value === 'Online'" appearance="fill" class="full-width">
+        <mat-label>Video URL</mat-label>
+        <mat-icon matPrefix>link</mat-icon>
+        <input matInput type="url" formControlName="videoUrl" placeholder="Enter video URL" />
+        <mat-error *ngIf="programForm.get('videoUrl')?.hasError('required')">
+          Video URL is required for online programs.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Category</mat-label>
+        <mat-icon matPrefix>category</mat-icon>
+        <mat-select formControlName="category"  (selectionChange)="changeCategory($event.value)" required>
+          <mat-option *ngFor="let category of categories" [value]="category">
+            {{ category.categoryName }}
+            </mat-option>
+            </mat-select>
+        <mat-error *ngIf="programForm.get('category')?.hasError('required')">
+          Category is required.
+        </mat-error>
+      </mat-form-field>
+      <!-- <div>Selected Attributes</div>
+      <ul>
+        <li *ngFor="let entry of selectedAttributes | keyvalue">
+          Attribute {{ entry.key }}: {{ entry.value.join(', ') }}
+        </li>
+      </ul> -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Instructor Info</mat-label>
+        <mat-icon matPrefix>person</mat-icon>
+        <input matInput type="text" formControlName="instructorInfo" placeholder="Enter instructor details" required />
+        <mat-error *ngIf="programForm.get('instructorInfo')?.hasError('required')">
+          Instructor information is required.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Instructor Contact</mat-label>
+        <mat-icon matPrefix>contact_phone</mat-icon>
+        <input matInput type="text" formControlName="instructorContact" placeholder="Enter contact details" required />
+        <mat-error *ngIf="programForm.get('instructorContact')?.hasError('required')">
+          Contact information is required.
+        </mat-error>
+      </mat-form-field>
+      <div class="file-upload-section">
+        <button mat-raised-button color="primary" type="button" (click)="triggerFileInput()">
+          <mat-icon>add_a_photo</mat-icon> Upload Images
+        </button>
+        <input type="file" id="fileInput" hidden (change)="onFilesSelected($event)" multiple accept="image/*" />
+      </div>
+      <div class="image-preview">
+        <div class="image-item" *ngFor="let image of uploadedImages">
+          <img [src]="image" alt="Preview" />
+          <button mat-icon-button color="warn">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+      <div class="action-buttons">
+        <button mat-raised-button color="warn" type="button" (click)="cancel()">Cancel</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="programForm.invalid">Submit</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+</div>

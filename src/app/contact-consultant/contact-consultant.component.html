@@ -1,0 +1,16 @@
+<div class="contact-form-container">
+    <h2 class="form-header">Send Message to Consultant</h2>
+    <form [formGroup]="messageForm" (ngSubmit)="sendMessage()">
+      <!-- Polje za unos poruke -->
+      <mat-form-field appearance="fill">
+        <mat-label>Your Message</mat-label>
+        <textarea matInput formControlName="messageContent" rows="5"></textarea>
+      </mat-form-field>
+  
+      <!-- Dugme za slanje -->
+      <button mat-raised-button color="primary" type="submit" [disabled]="!messageForm.valid" class="send-button">
+        Send
+      </button>
+    </form>
+  </div>
+  

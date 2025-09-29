@@ -1,0 +1,7 @@
+<div class="activation-container">
+    <h1>Account Activation</h1>
+    <p *ngIf="message">{{ message }}</p>
+    <button mat-button *ngIf="!isActivated" (click)="onActivate()">Activate Your Account</button>
+</div>
+
+  

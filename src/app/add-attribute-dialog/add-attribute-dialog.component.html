@@ -1,0 +1,24 @@
+<mat-dialog-content>
+    <div *ngFor="let attr of attributes">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>{{ attr.attributeName }}</mat-label>
+        <mat-select
+          [(ngModel)]="selectedAttributes[attr.id]"
+          multiple
+          (ngModelChange)="onValueChange($event, attr.id)"
+        >
+          <mat-option
+            *ngFor="let value of attributeValuesMap.get(attr.id) || []"
+            [value]="value.value"
+          >
+            {{ value.value }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-button (click)="saveAttributes()">Save</button>
+  </mat-dialog-actions>
+  

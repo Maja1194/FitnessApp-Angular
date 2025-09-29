@@ -1,0 +1,20 @@
+<div class="subscription-form-container">
+  <h2 class="form-header">Subscribe to Categories</h2>
+  <form [formGroup]="subscriptionForm" (ngSubmit)="subscribeToCategories()">
+    <!-- Polje za selekciju kategorija -->
+    <mat-form-field appearance="fill">
+      <mat-label>Select Categories</mat-label>
+      <mat-select formControlName="selectedCategories" multiple>
+        <!-- Prikazivanje opcija u listi -->
+        <mat-option *ngFor="let category of categories" [value]="category.id">
+          {{ category.categoryName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Dugme za pretplatu -->
+    <button mat-raised-button color="primary" type="submit" [disabled]="!subscriptionForm.valid" class="subscribe-button">
+      Subscribe
+    </button>
+  </form>
+</div>

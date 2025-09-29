@@ -1,0 +1,101 @@
+<mat-sidenav-container class="mat-sidenav-container">
+  <mat-sidenav #sidenav mode="side" opened class="mat-sidenav">
+    <div class="profile" *ngIf="activeUser">
+      <img [src]="activeUser.avatar ? activeUser.avatar : 'assets/welcome1.jpg'" alt="Profile Image" class="profile-image">
+      <p>{{ activeUser.name }} {{ activeUser.surname }}</p>
+    </div>
+    <mat-nav-list class="nav-menu">
+      <a mat-list-item routerLink="/home" routerLinkActive="active">
+        <mat-icon class="icon-style">home</mat-icon>
+        <span>Home</span>
+      </a>
+      <a mat-list-item routerLink="/home/programs/all-programs" routerLinkActive="active">
+        <mat-icon class="icon-style">event</mat-icon>
+        <span>Programs</span>
+      </a>
+      <a mat-list-item routerLink="/home/programs/my-programs" routerLinkActive="active" *ngIf="activeUser">
+        <mat-icon class="icon-style">library_books</mat-icon>
+        <span>My programs</span>
+      </a>
+      <a mat-list-item routerLink="/home/programs/purchased-programs" routerLinkActive="active" *ngIf="activeUser">
+        <mat-icon class="icon-style">shopping_cart</mat-icon>
+        <span>Purchased programs</span>
+      </a>
+      <a mat-list-item routerLink="/home/programs/add-new-program" routerLinkActive="active" *ngIf="activeUser">
+        <mat-icon class="icon-style">add</mat-icon>
+        <span>New program</span>
+      </a>
+      <a mat-list-item routerLink="/home/programs/activity-tracker" routerLinkActive="active" *ngIf="activeUser">
+        <mat-icon class="icon-style">track_changes</mat-icon>
+        <span>Activity tracker</span>
+      </a>
+      <a mat-list-item routerLink="/home/programs/contact-consultant" routerLinkActive="active" *ngIf="activeUser">
+        <mat-icon class="icon-style">help_outline</mat-icon>
+        <span>Ask consultant</span>
+      </a>
+      <a mat-list-item routerLink="/home/programs/subscribe" routerLinkActive="active" *ngIf="activeUser">
+        <mat-icon class="icon-style">category</mat-icon>
+        <span>Categories</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="main-content">
+    <mat-toolbar class="main-toolbar">
+      <button mat-icon-button class="toolbar-icon" [routerLink]="['/home/inbox']" matTooltip="Inbox" *ngIf="activeUser">
+        <mat-icon>message</mat-icon>
+      </button>
+      
+      <button mat-icon-button class="toolbar-icon" [routerLink]="['/home/update']" matTooltip="Edit Profile" *ngIf="activeUser">
+        <mat-icon>person</mat-icon>
+      </button>
+      
+      <button mat-icon-button class="toolbar-icon" matTooltip="Log Out" (click)="logOut()" *ngIf="activeUser">
+        <mat-icon>logout</mat-icon>
+      </button>
+
+      <button mat-icon-button class="toolbar-icon btn-class" matTooltip="LogIn" (click)="logIn()" *ngIf="!activeUser">LogIn
+        <mat-icon>login</mat-icon>
+      </button>
+    </mat-toolbar>
+    <div class="rss-feed" *ngIf="facts.length > 0 && showFitnessFacts">
+      <h2 class="feed-title">Fitness Facts</h2>
+      <hr>
+      <div *ngFor="let fact of facts">
+        <mat-card class="rss-card">
+          <mat-card-header class="card-header">
+            <mat-card-title class="card-title">{{ fact.title }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content class="card-content">
+            <p>{{ fact.description }}</p>
+          </mat-card-content>
+          <mat-card-actions class="card-actions">
+            <a mat-button [href]="fact.link" target="_blank">Read more</a>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </div>
+    
+    <div class="daily-exercises" *ngIf="exercises.length > 0 && activeUser && showFitnessFacts">
+      <h2>Daily Exercise Suggestions</h2>
+      <hr>
+      <div *ngFor="let exercise of exercises">
+        <mat-card class="exercise-card">
+          <mat-card-header class="card-header">
+            <mat-card-title class="card-title">{{ exercise.name }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content class="card-content">
+            <p><strong>Instructions:</strong> {{ exercise.instructions }}</p>
+            <p><strong>Level:</strong> {{ exercise.difficulty }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+    
+
+    
+    
+    
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

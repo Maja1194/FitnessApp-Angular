@@ -1,0 +1,53 @@
+<div class="message-container">
+    <!-- Polje za pretragu korisnika -->
+    <form class="search-form">
+      <mat-form-field class="full-width" >
+        <mat-icon matPrefix>person</mat-icon>
+        <mat-label>Username</mat-label>
+        <input
+          matInput
+          [matAutocomplete]="auto"
+          [formControl]="usernameControl"
+          placeholder="Enter username"
+        />
+        <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onUserSelected($event)">
+          <mat-option *ngFor="let user of filteredUsers | async" [value]="user.username">
+            {{ user.username }}
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+    </form>
+  
+    <!-- Prikaz poruka -->
+    <div *ngIf="selectedUser" class="messages">
+      <div *ngFor="let message of messages" class="message">
+        <p
+          [class.sent]="message.user.id === currentUser?.id"
+          [class.received]="message.user.id !== currentUser?.id"
+        >
+          <strong *ngIf="message.user.id !== currentUser?.id">
+            {{ message.user.username }}:
+          </strong>
+          {{ message.text }}
+        </p>
+      </div>
+  
+      <!-- Polje za slanje nove poruke -->
+      <form class="send-message-form" (ngSubmit)="sendMessage()">
+        <mat-form-field class="full-width">
+        <mat-icon matPrefix>chat</mat-icon>
+          <mat-label>Message</mat-label>
+          <input
+            matInput
+            [(ngModel)]="newMessage.text"
+            name="messageText"
+            required
+          />
+        </mat-form-field>
+        <div>
+        <button mat-raised-button color="primary" type="submit">Send</button>
+    </div>
+      </form>
+    </div>
+  </div>
+  
